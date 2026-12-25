@@ -130,6 +130,40 @@ function makeSpeech(kind, inputText = "") {
 }
 
 // ---------- 6. 음성 출력(TTS) ----------
+// 기기 기본 음성은 품질이 들쭉날쭉해서, 자연스러운 음성을 골라 씁니다.
+// 특히 영어는 장난감 같은 음성(Fred 등)이 기본으로 잡히는 경우가 있어 제외합니다.
+const BAD_VOICE_NAMES = ["fred", "albert", "zarvox", "whisper", "bells", "boing", "bubbles", "cellos", "deranged", "hysterical", "organ", "trinoids", "bad news", "good news", "bahh", "jester", "superstar", "wobble"];
+const GOOD_EN_VOICES = ["samantha", "ava", "allison", "susan", "google us english", "microsoft aria", "microsoft jenny", "microsoft michelle", "karen", "moira", "tessa", "fiona"];
+
+function pickVoice(lang) {
+  const voices = speechSynthesis.getVoices();
+  const prefix = lang.slice(0, 2).toLowerCase();
+  const candidates = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+  if (!candidates.length) return null;
+
+  const score = (voice) => {
+    const name = voice.name.toLowerCase();
+    let s = 0;
+    if (voice.lang.toLowerCase() === lang.toLowerCase()) s += 40;
+    if (/premium|enhanced|neural|natural/.test(name)) s += 50;
+    if (prefix === "en") {
+      const rank = GOOD_EN_VOICES.findIndex((good) => name.includes(good));
+      if (rank >= 0) s += 60 - rank;
+      if (BAD_VOICE_NAMES.some((bad) => name.includes(bad))) s -= 200;
+    }
+    if (voice.default) s += 5;
+    if (voice.localService) s += 5;
+    return s;
+  };
+  return candidates.sort((a, b) => score(b) - score(a))[0];
+}
+
+// 음성 목록은 늦게 로드될 수 있어 미리 불러둡니다.
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
 function speak(text) {
   state.lastSpeech = text;
   render();
@@ -137,11 +171,20 @@ function speak(text) {
 
   speechSynthesis.cancel();
   const stage = currentStageIndex();
+  const lang = detectLang(text);
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = detectLang(text) === "ko" ? "ko-KR" : "en-US";
-  // 어릴수록 높고 느리게, 자랄수록 자연스럽게
-  utterance.pitch = 1.7 - stage * 0.15;
-  utterance.rate = 0.75 + stage * 0.07;
+  utterance.lang = lang === "ko" ? "ko-KR" : "en-US";
+  const voice = pickVoice(utterance.lang);
+  if (voice) utterance.voice = voice;
+  if (lang === "ko") {
+    // 어릴수록 높고 느리게, 자랄수록 자연스럽게
+    utterance.pitch = 1.7 - stage * 0.15;
+    utterance.rate = 0.75 + stage * 0.07;
+  } else {
+    // 영어는 과하게 높이면 알아듣기 어려워서 살짝만 높이고 속도는 자연스럽게
+    utterance.pitch = 1.25 - stage * 0.06;
+    utterance.rate = 0.92 + stage * 0.03;
+  }
 
   const cat = document.getElementById("cat");
   utterance.onstart = () => cat.classList.add("talking");
