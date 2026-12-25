@@ -102,6 +102,26 @@ export default function App() {
     speak(text, pet.langMode);
   }
 
+  const lastPetRef = useRef(0);
+  function petCat() {
+    const now = Date.now();
+    const tooFast = now - lastPetRef.current < 400;
+    lastPetRef.current = now;
+    if (tooFast) {
+      speak(pet.langMode === 'en' ? 'Gentle, please…' : '살살 해줘…', pet.langMode);
+      return;
+    }
+    setPet((p) => ({
+      ...p,
+      affection: clamp(p.affection + 2),
+      xp: p.xp + 2,
+    }));
+    const lines = pet.langMode === 'en'
+      ? ['Purr… I love it 💗', 'Hehe, that tickles 💗', 'More, please 💗']
+      : ['골골… 좋아 💗', '헤헤 간지러워 💗', '더 해줘 💗'];
+    speak(lines[Math.floor(Math.random() * lines.length)], pet.langMode);
+  }
+
   function care(action) {
     const delta = {
       feed: { fullness: 25, affection: 3, xp: 8, text: '밥 줬어' },
@@ -161,10 +181,14 @@ export default function App() {
           ))}
         </View>
 
-        <Text style={[styles.cat, { fontSize: CAT_VISUAL[stage.id].size }]}>
-          {CAT_VISUAL[stage.id].emoji}
+        <Pressable onPress={petCat} hitSlop={24}>
+          <Text style={[styles.cat, { fontSize: CAT_VISUAL[stage.id].size }]}>
+            {CAT_VISUAL[stage.id].emoji}
+          </Text>
+        </Pressable>
+        <Text style={styles.accessory}>
+          {CAT_VISUAL[stage.id].label} · {pet.langMode === 'en' ? 'tap to pet me' : '눌러서 쓰다듬어줘'}
         </Text>
-        <Text style={styles.accessory}>{CAT_VISUAL[stage.id].label}</Text>
         <View style={styles.bubble}>
           <Text style={styles.bubbleText}>{thinking ? '생각 중…' : pet.lastSpeech}</Text>
         </View>
