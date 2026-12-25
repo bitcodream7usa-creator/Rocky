@@ -161,7 +161,10 @@ export default function App() {
           ))}
         </View>
 
-        <Text style={styles.cat}>🐱</Text>
+        <Text style={[styles.cat, { fontSize: CAT_VISUAL[stage.id].size }]}>
+          {CAT_VISUAL[stage.id].emoji}
+        </Text>
+        <Text style={styles.accessory}>{CAT_VISUAL[stage.id].label}</Text>
         <View style={styles.bubble}>
           <Text style={styles.bubbleText}>{thinking ? '생각 중…' : pet.lastSpeech}</Text>
         </View>
@@ -221,6 +224,15 @@ export default function App() {
 
 function clamp(v) { return Math.max(0, Math.min(100, v)); }
 
+// 몸도 같이 자랍니다: 단계마다 크기와 소품이 달라집니다.
+const CAT_VISUAL = {
+  1: { emoji: '🐱', size: 64, label: '아주 작은 아기' },
+  2: { emoji: '🐱🎀', size: 80, label: '리본 단 아기' },
+  3: { emoji: '🐱🧣', size: 96, label: '목도리 두른 어린이' },
+  4: { emoji: '🐈🔔', size: 112, label: '방울 목걸이 청소년' },
+  5: { emoji: '🐈👑', size: 128, label: '왕관 쓴 어른 고양이' },
+};
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff7ec' },
   body: { padding: 20, alignItems: 'center' },
@@ -228,6 +240,7 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: '#eee' },
   chipOn: { backgroundColor: '#ffd9a0' },
   cat: { fontSize: 96 },
+  accessory: { color: '#999', fontSize: 13 },
   bubble: { backgroundColor: '#fff', borderRadius: 18, padding: 16, marginVertical: 12, maxWidth: 340 },
   bubbleText: { fontSize: 20, textAlign: 'center' },
   meta: { color: '#666', marginBottom: 4 },
