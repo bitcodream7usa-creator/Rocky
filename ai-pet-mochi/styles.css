@@ -1,0 +1,45 @@
+/* 공부 포인트: 스마트폰 화면 너비에 맞춘 단순한 레이아웃 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fff7ed;
+  color: #3f2d20;
+}
+.phone { max-width: 430px; margin: 0 auto; padding: 16px 16px 48px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+h1 { margin: 8px 0 0; font-size: 24px; }
+.lang-switch { display: flex; gap: 6px; }
+button {
+  border: 1px solid #e7c9a9; background: #fff; color: inherit;
+  border-radius: 999px; padding: 10px 14px; font-size: 15px; cursor: pointer;
+}
+button.active { background: #fb923c; color: #fff; border-color: #fb923c; }
+.room {
+  margin-top: 14px; padding: 18px; border-radius: 24px;
+  background: linear-gradient(#ffedd5, #fff7ed); text-align: center;
+}
+.bubble {
+  display: inline-block; min-height: 44px; padding: 10px 16px;
+  background: #fff; border-radius: 18px; font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.cat { font-size: 120px; line-height: 1.25; transition: transform .2s; }
+.cat.talking { animation: bob .35s infinite alternate; }
+@keyframes bob { from { transform: translateY(0) scale(1); } to { transform: translateY(-4px) scale(1.03); } }
+.stage { font-weight: 700; margin-bottom: 10px; }
+.bars { display: grid; gap: 6px; text-align: left; font-size: 13px; }
+.bars label { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; }
+progress { width: 100%; accent-color: #fb923c; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.card {
+  background: #fff; border: 1px solid #f3ddc4; border-radius: 18px;
+  padding: 14px; margin: 12px 0; display: grid; gap: 8px;
+}
+.card h2 { margin: 0; font-size: 17px; }
+input {
+  width: 100%; padding: 11px 12px; border: 1px solid #e7c9a9;
+  border-radius: 12px; font-size: 16px; /* 16px 이상이면 iOS에서 자동 확대가 안 됩니다 */
+}
+#wordList { margin: 0; padding-left: 18px; }
+.note { font-size: 13px; color: #8a6d55; }

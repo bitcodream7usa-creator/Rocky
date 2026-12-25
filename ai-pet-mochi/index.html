@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 펫 모찌 — 공부용 프로토타입</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone">
+    <header>
+      <h1 id="title">AI 펫 모찌</h1>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="ko">한국어</button>
+        <button data-lang="en">English</button>
+        <button data-lang="both">둘 다</button>
+      </div>
+    </header>
+
+    <section class="room">
+      <div id="bubble" class="bubble">냐앙…</div>
+      <div id="cat" class="cat" aria-label="baby cat">🐱</div>
+      <div id="stageLabel" class="stage"></div>
+      <div class="bars">
+        <label><span data-i18n="xp">경험치</span><progress id="xpBar" max="100" value="0"></progress></label>
+        <label><span data-i18n="affection">친밀도</span><progress id="affectionBar" max="100" value="0"></progress></label>
+        <label><span data-i18n="fullness">포만감</span><progress id="fullnessBar" max="100" value="0"></progress></label>
+        <label><span data-i18n="energy">에너지</span><progress id="energyBar" max="100" value="0"></progress></label>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="feedBtn">🍚 <span data-i18n="feed">먹이 주기</span></button>
+      <button id="playBtn">🧶 <span data-i18n="play">놀아주기</span></button>
+      <button id="sleepBtn">🌙 <span data-i18n="sleep">재우기</span></button>
+      <button id="voiceBtn">🔊 <span data-i18n="voice">목소리</span></button>
+      <button id="replayBtn">↻ <span data-i18n="replay">다시 듣기</span></button>
+    </section>
+
+    <form id="teachForm" class="card">
+      <h2 data-i18n="teachTitle">단어 가르치기</h2>
+      <input id="wordInput" placeholder="밥 / yummy" autocomplete="off" />
+      <input id="meaningInput" placeholder="뜻 (선택) / meaning (optional)" autocomplete="off" />
+      <button type="submit" data-i18n="teach">가르치기</button>
+    </form>
+
+    <form id="chatForm" class="card">
+      <h2 data-i18n="chatTitle">말 걸기</h2>
+      <input id="chatInput" placeholder="안녕 모찌야 / Hello Mochi" autocomplete="off" />
+      <button type="submit" data-i18n="send">보내기</button>
+    </form>
+
+    <section class="card">
+      <h2 data-i18n="wordbook">단어장</h2>
+      <ul id="wordList"></ul>
+    </section>
+
+    <p class="note" data-i18n="note">공부용 프로토타입: 규칙 기반 성장 엔진으로 단계별 말투를 흉내 냅니다. 실제 앱에서는 이 자리에 작은 온디바이스 LLM이 들어갑니다.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
